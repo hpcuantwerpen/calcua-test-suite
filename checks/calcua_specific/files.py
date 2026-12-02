@@ -33,7 +33,6 @@ class CalcuaExistTest(rfm.RunOnlyRegressionTest):
             self.job.launcher = getlauncher('local')()
         else:
             self.job.launcher = getlauncher('srun')()
-            self.job.launcher.options = ['--overlap']
 
     @sanity_function
     def assert_test_1(self):
@@ -68,7 +67,6 @@ class CalcuaModeTest(rfm.RunOnlyRegressionTest):
     def set_launcher(self):
         if self.current_partition.name != "login":
             self.job.launcher = getlauncher('srun')()
-            self.job.launcher.options = ['--overlap']
 
     @sanity_function
     def assert_test(self):
